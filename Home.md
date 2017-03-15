@@ -7,7 +7,7 @@ This is the list of SCM providers we currently know about that are under constru
 > Please fell free to add your own rows to the table...
 
 SCM System | State | Notes
------|-----|-----|----
+-----|-----|-----
 [Git](https://github.com/Microsoft/vscode/tree/master/extensions/git) | 🚀 Ships now | Shipped in the box with VS Code but only using public APIs and the Git CLI
 [TFVC](https://github.com/Microsoft/vsts-vscode/tree/master/src/tfvc) | 🏃 Shipping April | Team Foundation Version control supporting using the VSTS CLIs and Local Workspaces
 
