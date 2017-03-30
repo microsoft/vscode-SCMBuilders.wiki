@@ -2,7 +2,9 @@
 
 ## Intro
 
-As part of the March release, the SCM API will come out as a supported API. During the endgame week of the March release (March 27 - 31) there were many changes to the API. This guide aims to guide early API adopters toward adopting these changes in their SCM providers.
+We are releasing the SCM API as part of the March VS Code release.
+
+During the endgame week of the March release (March 27 - 31) there were many changes to the API, given the excellent feedback we've received from early adopters and testers. This guide aims to help early API adopters adopt these changes in their pre-endgame SCM providers.
 
 ## Changes
 
