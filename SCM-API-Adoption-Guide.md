@@ -15,4 +15,26 @@ These are the commits which affected the API surface:
 - [c2b0ea919386896fe9b3f9d798ac2d81402d02f0](https://github.com/Microsoft/vscode/commit/c2b0ea919386896fe9b3f9d798ac2d81402d02f0#diff-158dcbfd31a2238ddd6a89b8a4a23316)
 - [a8b294585535b6327a92e32c3b7f9c580f7300b3](https://github.com/Microsoft/vscode/commit/a8b294585535b6327a92e32c3b7f9c580f7300b3#diff-158dcbfd31a2238ddd6a89b8a4a23316)
 
-### 
+### Nomenclature
+
+There have been a few name changes:
+
+- `SCMProvider` → `SourceControl`
+- `SCMResourceGroup` → `SourceControlResourceGroup`
+- `SCMResource` → `SourceControlResourceState`
+  - `SCMResource.sourceUri` → `SourceControlResourceState.resourceUri`
+
+### Pull/push model
+
+SCM implementers used to register their SCM providers this way:
+
+```ts
+const provider;
+scm.registerSCMProvider(provider);
+```
+
+The new API doesn't force you to implement a specific interface. The API creates most of the objects for you. Here's how you can now do the equivalent:
+
+```ts
+const sourceControl = scm.createSourceControl(id, label);
+```
