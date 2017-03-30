@@ -28,14 +28,14 @@ There have been a few name changes:
 
 ### Pull/push model
 
-SCM implementers used to register their SCM providers this way:
+The biggest change is in the way the Source Control model works. SCM implementers used to register their SCM providers this way:
 
 ```ts
 const provider;
 scm.registerSCMProvider(provider);
 ```
 
-The new API doesn't force you to implement a specific interface. The API creates most of the objects for you. Here's how you can now do the equivalent:
+The new API doesn't force you to implement a specific interface; instead, it creates most of the objects for you. Here's how you can now do the equivalent:
 
 ```ts
 const sourceControl = scm.createSourceControl(id, label);
@@ -88,4 +88,6 @@ Given all the previous changes, the notion of an active provider is irrelevant, 
 
 ---
 
-You can file any issues on the [vscode](https://github.com/Microsoft/vscode) repository and ping @joaomoreno.
+As usual, refer to the [git extension](https://github.com/Microsoft/vscode/tree/master/extensions/git) for usage example.
+
+You can file issues on the [vscode](https://github.com/Microsoft/vscode) repository and ping @joaomoreno.
