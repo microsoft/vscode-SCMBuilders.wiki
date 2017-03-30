@@ -45,7 +45,7 @@ group.resourceStates = [...];
 
 ### Menus
 
-The `scm/resource/context` menu was renamed to `scm/resourceState/context`.
+Menu rename: `scm/resource/context` → `scm/resourceState/context`.
 
 Commands placed in the `scm/*` menus should expect the following arguments when invoked:
 
@@ -85,3 +85,7 @@ Instead of implementing the `SCMProvider.open` method to open a resource state, 
 #### `activeProvider`
 
 Given all the previous changes, the notion of an active provider is irrelevant, so it was removed.
+
+---
+
+You can file any issues on the [vscode](https://github.com/Microsoft/vscode) repository and ping @joaomoreno.
