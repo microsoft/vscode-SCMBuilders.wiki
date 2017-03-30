@@ -20,7 +20,9 @@ These are the commits which affected the API surface:
 There have been a few name changes:
 
 - `SCMProvider` → `SourceControl`
+  - `SCMProvider.contextKey` → `SourceControl.id`
 - `SCMResourceGroup` → `SourceControlResourceGroup`
+  - `SCMResourceGroup.contextKey` → `SourceControlResourceGroup.id`
 - `SCMResource` → `SourceControlResourceState`
   - `SCMResource.sourceUri` → `SourceControlResourceState.resourceUri`
 
@@ -37,4 +39,49 @@ The new API doesn't force you to implement a specific interface. The API creates
 
 ```ts
 const sourceControl = scm.createSourceControl(id, label);
+const group = sourceControl.createResourceGroup(groupId, groupLabel);
+group.resourceStates = [...];
 ```
+
+### Menus
+
+The `scm/resource/context` menu was renamed to `scm/resourceState/context`.
+
+Commands placed in the `scm/*` menus should expect the following arguments when invoked:
+
+- `scm/title`: nothing
+- `scm/resourceGroup/context`: the instance of SourceControlResourceGroup of its context
+- `scm/resourceState/context`: the instances of SourceControlResourceState of its context (can be multiple, due to multiple selection in the changes view)
+
+### Commands
+
+Commands have become essential to this story and replaced some old API features.
+
+#### `SourceControl.acceptInputCommand`
+
+Instead of the global `scm.onDidAcceptInputValue` event, a `SourceControl` can now specify a command to be invoked when the user accepts the changes by pressing <kbd>Ctrl Enter</kbd> in the input box. Example:
+
+```ts
+sourceControl.acceptInputCommand = { command: 'git.commit', title: 'Commit' };
+```
+
+#### `SourceControl.statusBarCommands`
+
+Instead of using the `scm.windowCreateStatusBarItem` API to have SCM related status bar items, a `SourceControl` can now specify a list of status bar commands, which will be placed in the status bar automatically, only when that `SourceControl` instance is active. Example:
+
+```ts
+sourceControl.statusBarCommands = [
+  { command: 'git.sync', title: 'Sync' },
+  { command: 'git.checkout', title: 'Checkout' },
+]];
+```
+
+#### `SourceControlResourceState.command`
+
+Instead of implementing the `SCMProvider.open` method to open a resource state, you can now specify an optional command which will be executed when a resource state is clicked in the UI. The command shall be passed the instance of `SourceControlResourceState` the user has clicked on, in its arguments upon invocation.
+
+### Misc
+
+#### `activeProvider`
+
+Given all the previous changes, the notion of an active provider is irrelevant, so it was removed.
